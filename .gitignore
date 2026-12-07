@@ -1,0 +1,18 @@
+# model weights never go in git
+*.gguf
+*.bin
+
+# secrets
+.env*
+
+# deps / builds
+node_modules/
+.expo/
+android/app/build/
+android/.gradle/
+*.apk
+*.aab
+
+# archify receipts
+*.finalize.json
+*.finalize-summary.json
