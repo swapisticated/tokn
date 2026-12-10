@@ -2,7 +2,7 @@
 
 > designed by swapnil, one decision at a time. claude only asks questions and reviews.
 > status: in progress. decisions d1–d10 done; module split done (2026-12-08, ~1 am).
-> **diagrams:** `docs/visuals/hld-modules.html` — module map, send flow, threads, ram/disk (drawn from d1–d10, nothing added).
+> **diagrams:** `docs/visuals/` — excalidraw files (`.excalidraw`, open in vs code). old archify/html drafts deleted 2026-12-10.
 > **status: hld done** — review pass marked passed by him (2026-12-08). next: git init + first commit of docs → brick 1.
 > parked for brick 4: react re-render + react compiler — learn it by watching `console.log` counts, not by reading.
 
@@ -140,6 +140,20 @@
 **open for lld — where the streaming state lives:** splitting components isn't enough. if the streaming text is state in the parent screen, every token re-renders the parent and (by default) all its children. options: keep streaming state inside the streaming component, or memoize old bubbles (`React.memo`, `FlatList`), or throttle updates (research doc: flush every 50–100 ms).
 
 **react compiler (his catch: "react.memo ka koi new alternative aaya tha"):** react compiler v1.0, stable 2025-10-07, works on react native. adds memoization at build time → manual `React.memo` / `useMemo` / `useCallback` mostly unnecessary. expo sdk 54+ enables it by default for new projects (verify the toggle in brick 1). it skips children whose props didn't change, but the parent holding `streamingText` still re-runs per token → keeping fast state low is still the design. needs code that follows the rules of react (expo eslint config has the compiler lint rules from sdk 55).
+
+### d11 — folder structure (lld)
+
+**decision:** **by feature**, under `app/src/`:
+```
+app/
+  index.ts, App.tsx        ← entry (unchanged)
+  src/
+    model/  llm.ts  modelLifecycle.ts
+    chat/   useChat.ts  chatStore.ts  contextBuilder.ts  ChatScreen.tsx  StreamingAnswer.tsx
+```
+**why (his words):** "by feature, matches the hld." adding v3 (image) = a new `image/` folder; one feature's files live together.
+
+**not chosen:** flat `src/` (fine at ~10 files, messy at 40); by type — `components/ hooks/ services/ store/` like pocketpal (one feature spread across 4 folders). chatterui is closer to by-feature (`lib/engine`, `lib/state`).
 
 ### d4 — context strategy (what gets sent to the model each turn)
 

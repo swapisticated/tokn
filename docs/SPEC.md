@@ -121,6 +121,8 @@ researched how pocketpal, chatterui and google ai edge gallery do it (read their
 
 - **v0: qwen3 0.6b Q4_K_M** — smallest risk on a cpu-only sd695. then **qwen3 1.7b** as a comparison run (numbers for readme).
 - licence: apache-2.0. download from qwen's own hugging face repo if one exists; check the licence on the exact gguf.
+- **source decided (2026-12-09):** qwen's official repo (`Qwen/Qwen3-0.6B-GGUF`) only ships `Q8_0` (639 MB). picked **`unsloth/Qwen3-0.6B-GGUF`** (apache-2.0, well-known quantizer) — has `Q4_K_M` (396,705,472 bytes) plus every other quant from one source, so the brick 5 q4-vs-q8 comparison is fair. `Q4_0` there = the format llama.rn's opencl gpu path needs (later, for adreno 700+ users).
+- **considered: gemma 4 e2b** — gemma 4 moved to apache-2.0, so the licence reason for qwen is gone. better quality, no thinking mode, but ~3× the active size on a cpu-only sd695. plan: qwen for bricks 2–5 (prove the pipeline), gemma 4 e2b as the first swap/comparison after.
 - qwen3 is a thinking model (`<think>…</think>` before the answer) → **thinking off in v0** via chat template. on = v1 option.
 
 ## app setup (grill q4)
