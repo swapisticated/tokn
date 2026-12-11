@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { getBackendDevicesInfo, NativeBackendDeviceInfo } from 'llama.rn';
 import { useState, useEffect } from 'react';
 import { checkModel } from './src/model/modelLifecycle';
+import { loadModel, testCompletion } from './src/model/llm'
 
 export default function App() {
 
@@ -12,11 +13,15 @@ export default function App() {
     async function load() {
       const result = await getBackendDevicesInfo()
       setDevices(result)
-      const loadModel = await checkModel()
-      setModel(loadModel)
+      const found = await checkModel()
+      setModel(found)
 
       console.log(result)
-            console.log(model)
+      console.log(found)
+
+      const context = await loadModel(found.path)          // NEW: load the model from that path
+      const answer = await testCompletion(context, 'hi, who are you?')   // NEW: ask it something
+      console.log(answer)                                  // NEW: print the answer
 
 
     } load()
