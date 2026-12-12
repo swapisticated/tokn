@@ -23,7 +23,6 @@ export default function App() {
       const answer = await testCompletion(context, 'hi, who are you?')   // NEW: ask it something
       console.log(answer)                                  // NEW: print the answer
 
-
     } load()
   }, [])
 
