@@ -9,18 +9,19 @@ export default function App() {
 
   const [devices, setDevices] = useState<NativeBackendDeviceInfo[] | null>(null)
   const [model, setModel] = useState<{ path: string; exists: boolean; size: number } | null>(null)
+  const [reply, setReply]  = useState('')
   useEffect(() => {
     async function load() {
       const result = await getBackendDevicesInfo()
       setDevices(result)
       const found = await checkModel()
-      setModel(found)
+      setModel(found) 
 
       console.log(result)
       console.log(found)
 
       const context = await loadModel(found.path)          // NEW: load the model from that path
-      const answer = await testCompletion(context, 'hi, who are you?')   // NEW: ask it something
+      const answer = await testCompletion(context, 'hi, who are you?',(token) => setReply(prev => prev + token))   // NEW: ask it something
       console.log(answer)                                  // NEW: print the answer
 
     } load()
@@ -32,6 +33,7 @@ export default function App() {
       <StatusBar style="auto" />
       <Text>{JSON.stringify(devices, null, 2)}</Text>
       <Text>{JSON.stringify(model, null, 2)}</Text>
+      <Text>{reply}</Text>
 
     </View>
   );

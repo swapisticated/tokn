@@ -26,7 +26,7 @@ export async function loadModel(path: string) {
 }
 
 // asks the loaded model one question and returns its answer as text
-export async function testCompletion(context:LlamaContext, message: string) {
+export async function testCompletion(context:LlamaContext, message: string, onToken: (token: string) => void) {
     const stopWords = ['</s>', '<|end|>', '<|eot_id|>', '<|end_of_text|>', '<|im_end|>', '<|EOT|>', '<|END_OF_TURN_TOKEN|>', '<|end_of_turn|>', '<|endoftext|>']
     const testResponse = context.completion(
           {
@@ -48,7 +48,8 @@ export async function testCompletion(context:LlamaContext, message: string) {
   (data) => {
     // This is a partial completion callback
     const { token } = data
-    console.log(token)
+    onToken(token)
+
   },
     )
   // TODO 4: call context.completion({ ... }), await it
